@@ -1,1 +1,1 @@
-# Getting Started With SAMT
+# Installing SAMT
