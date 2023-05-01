@@ -42,10 +42,10 @@ At the core of SAMT is the separation of business requirements (using records an
   <summary>Constraints</summary>
   The following types can be used within SAMT:
 
-  - `Range`: limit number to min and max values
-  - `Size`: limit string, list or map to min and max size, where string size is defined as the number of unicode codepoints in a string
-  - `Value`: limit string, number or boolean to specific value
-  - `Pattern`: limit string to match regular expression
+  - `range`: limit number to min and max values
+  - `size`: limit string, list or map to min and max size, where string size is defined as the number of unicode codepoints in a string
+  - `value`: limit string, number or boolean to specific value
+  - `pattern`: limit string to match regular expression
 
   These constraints can be added to any type to denote business requirements.
   The following code snippet shows some examples on how such constraints would be used:
