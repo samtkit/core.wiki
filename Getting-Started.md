@@ -113,16 +113,19 @@ At the core of SAMT is the separation of business requirements (using records an
 
   A provider is a transport-specific implementation of a service.
   Compared to the above mentioned concepts, this should be placed in a dedicated file to enforce strict separation of concern:
+
+  **email.samt**
   ```samt
-  // email.samt
   record Email { /* ... */ }
   service EmailService {
     oneway send(email: Email)
     sendBlocking(email: Email): Boolean
     async sendMany(emails: List<Email>): Boolean
   }
+  ```
 
-  // email-provider.samt
+  **email-provider.samt**
+  ```samt
   provide EmailMonolithEndpoint {
     // We can implement multiple services in a single provider if we so desire (e.g. monolithic architecture)
     implements EmailService
@@ -144,8 +147,9 @@ At the core of SAMT is the separation of business requirements (using records an
 
   A consumer is a declaration of intent, for example "I intend on calling operation X from service Y".
   This should be placed in a dedicated file to enforce strict separation of concern:
+
+  **email.samt**
   ```samt
-  // email.samt
   package email
   record Email { /* ... */ }
   service EmailService {
@@ -153,16 +157,20 @@ At the core of SAMT is the separation of business requirements (using records an
     sendBlocking(email: Email): Boolean
     async sendMany(emails: List<Email>): Boolean
   }
+  ```
 
-  // email-provider.samt
+  **email-provider.samt**
+  ```samt
   package email
   provide EmailMonolithEndpoint {
     implements EmailService
 
     transport HTTP
   }
+  ```
 
-  // email-consumer.samt
+  **email-consumer.samt**
+  ```samt
   package webshop // The consumer usually belongs to a different package
   consume EmailMonolithEndpoint {
     // We can use multiple providers in a single consumer or just a specific operation
