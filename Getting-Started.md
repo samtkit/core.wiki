@@ -162,7 +162,7 @@ At the core of SAMT is the separation of business requirements (using records an
     transport HTTP
   }
 
-  // email-consumr.samt
+  // email-consumer.samt
   package webshop // The consumer usually belongs to a different package
   consume EmailMonolithEndpoint {
     // We can use multiple providers in a single consumer or just a specific operation
