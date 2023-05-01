@@ -1,10 +1,6 @@
-# Using The SAMT Wrapper
-
-We recommend using our official [SAMT Template](https://github.com/samtkit/template) to get started.
-
 # Modeling Concepts
 
-When getting started with SAMT, it's important to understand and embrace the core concepts which differenciate it from alternatives like OpenAPI or Protobuf.
+When getting started with SAMT, it's important to understand and embrace the core concepts which differentiate it from alternatives like OpenAPI or Protobuf.
 
 At the core of SAMT is the separation of business requirements (using records and services) and technologies (using providers and consumers).
 
@@ -14,6 +10,9 @@ At the core of SAMT is the separation of business requirements (using records an
   SAMT uses a custom Domain-Specific-Language to describe it's model.
   We believe a new language is best learned by examples, which are added below every description text.
   In the core, it's quite similar to `Kotlin` and other popular programming languages.
+
+  Every file must have exactly one `package` declaration, used to group records, services and the like together.
+  You can then import other packages by using `import` statements.
 </details>
 
 <details>
@@ -110,6 +109,69 @@ At the core of SAMT is the separation of business requirements (using records an
 </details>
 
 <details>
+  <summary>Providers</summary>
+
+  A provider is a transport-specific implementation of a service.
+  Compared to the above mentioned concepts, this should be placed in a dedicated file to enforce strict separation of concern:
+  ```samt
+  // email.samt
+  record Email { /* ... */ }
+  service EmailService {
+    oneway send(email: Email)
+    sendBlocking(email: Email): Boolean
+    async sendMany(emails: List<Email>): Boolean
+  }
+
+  // email-provider.samt
+  provide EmailMonolithEndpoint {
+    // We can implement multiple services in a single provider if we so desire (e.g. monolithic architecture)
+    implements EmailService
+
+    transport HTTP
+  }
+
+  provide EmailMicroEndpoint {
+    // We can also only implement a subset of operations from a services if we so desire (e.g. microservice architecture)
+    implements EmailService { sendBlocking }
+
+    transport HTTP
+  }
+  ```
+</details>
+
+<details>
+  <summary>Consumers</summary>
+
+  A consumer is a declaration of intent, for example "I intend on calling operation X from service Y".
+  This should be placed in a dedicated file to enforce strict separation of concern:
+  ```samt
+  // email.samt
+  package email
+  record Email { /* ... */ }
+  service EmailService {
+    oneway send(email: Email)
+    sendBlocking(email: Email): Boolean
+    async sendMany(emails: List<Email>): Boolean
+  }
+
+  // email-provider.samt
+  package email
+  provide EmailMonolithEndpoint {
+    implements EmailService
+
+    transport HTTP
+  }
+
+  // email-consumr.samt
+  package webshop // The consumer usually belongs to a different package
+  consume EmailMonolithEndpoint {
+    // We can use multiple providers in a single consumer or just a specific operation
+    uses EmailService { send }
+  }
+  ```
+</details>
+
+<details>
   <summary>Annotations (API-Documentation)</summary>
 
   Annotations can be added in most places to add additional metadata:
@@ -122,15 +184,29 @@ At the core of SAMT is the separation of business requirements (using records an
   @Description("
     A service to send important emails
   ")
-  service EmailService {
-    // One-Way operation: fire and forget, don't wait
-    oneway send(email: Email)
-
-    // Regular operation: wait blocking for response
-    sendBlocking(email: Email): Boolean
-
-    // Async operation: wait for response asynchronously
-    async sendMany(emails: List<Email>): Boolean
-  }
+  service EmailService { /* ... */ }
   ```
 </details>
+
+# Using The SAMT Wrapper
+
+We recommend using our official [SAMT Template](https://github.com/samtkit/template) to get started.
+It's an easy way to bootstrap a new model, where the only prerequisite is a working internet connection and a local Java 17+ installation.
+The `SAMT Wrapper` is a simple script which downloads a local copy of SAMT for every repository such that you don't have to install anything on your system.
+The local installation can then later be updated by running `./samtw wrapper`, which updates your local installation to the latest version.
+
+<details>
+  <summary>ℹ️ Behind a corporate proxy?</summary>
+
+  You can downloaded the [latest release](https://github.com/samtkit/core/releases/latest) manually and upload it somewhere accessible within the company and adjust the `distributionUrl` parameter within the `.samt/samt-wrapper.properties`.
+  The 
+  ```properties
+  samtVersion=...
+  distributionUrl=https\://my.corporate.proxy/path/to/cli-$samtVersion.tar
+  #        Variable for version, can be placed anywhere   ^^^^^^^^^^^^
+  ```
+</details>
+
+# Using The SAMT Template
+
+We recommend using our official [SAMT Template](https://github.com/samtkit/template) to get started.
