@@ -9,7 +9,7 @@ At the core of SAMT is the separation of business requirements (using records an
 
   SAMT uses a custom Domain-Specific-Language to describe it's model.
   We believe a new language is best learned by examples, which are added below every description text.
-  In the core, it's quite similar to `Kotlin` and other popular programming languages.
+  Its basic syntax is inspired by Kotlin and other popular programming languages.
 
   Every file must have exactly one `package` declaration, used to group records, services and the like together.
   You can then import other packages by using `import` statements.
