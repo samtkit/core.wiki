@@ -214,7 +214,3 @@ The local installation can then later be updated by running `./samtw wrapper`, w
   #        Variable for version, can be placed anywhere   ^^^^^^^^^^^^
   ```
 </details>
-
-# Using The SAMT Template
-
-We recommend using our official [SAMT Template](https://github.com/samtkit/template) to get started.
