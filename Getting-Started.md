@@ -32,7 +32,7 @@ At the core of SAMT is the separation of business requirements (using records an
   - `DateTime`: UTC timestamp, millisecond precision
   - `Duration`: Time duration, millisecond precision
   - `List<T>`: A list of elements
-  - `List<K, V>`: A map of key-value entries
+  - `Map<K, V>`: A map of key-value entries
 
   Every type can be suffixed with a `?` to denote that it's optional.
   For example, `Int?` can be a valid integer or `null` at runtime, meaning no value.
