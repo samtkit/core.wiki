@@ -180,6 +180,21 @@ At the core of SAMT is the separation of business requirements (using records an
 </details>
 
 <details>
+  <summary>Type Aliases</summary>
+
+  A type alias is an alternative name for a type. This can be used to avoid repeating the same complex type throughout a model.
+
+  ```samt
+  typealias Filename = String (size(1..256), pattern("[a-zA-Z]*"))
+
+  record EmailAttachment {
+    filename: Filename
+    content: Binary
+  }
+  ```
+</details>
+
+<details>
   <summary>Annotations (API-Documentation)</summary>
 
   Annotations can be added in most places to add additional metadata:
