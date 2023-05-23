@@ -197,7 +197,7 @@ At the core of SAMT is the separation of business requirements (using records an
 <details>
   <summary>Annotations (API-Documentation)</summary>
 
-  Annotations can be added in most places to add additional metadata:
+  Annotations can be added in most places to add additional metadata. Currently @Description and @Deprecated annotations are supported:
   ```samt
   @Description("
     A very important business email with a great description 
@@ -207,7 +207,11 @@ At the core of SAMT is the separation of business requirements (using records an
   @Description("
     A service to send important emails
   ")
-  service EmailService { /* ... */ }
+  service EmailService {
+    @Deprecated("Use retrieveSmtp instead")
+    retrievePop3(): List<Email>
+    retrieveSmtp(): List<Email>
+  }
   ```
 </details>
 
