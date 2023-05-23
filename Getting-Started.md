@@ -213,6 +213,8 @@ At the core of SAMT is the separation of business requirements (using records an
     retrieveSmtp(): List<Email>
   }
   ```
+
+  If you use markdown in your @Description annotations it will be rendered by the SAMT VS Code plugin.
 </details>
 
 # Using The SAMT Wrapper
