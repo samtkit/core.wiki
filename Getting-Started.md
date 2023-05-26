@@ -217,12 +217,29 @@ At the core of SAMT is the separation of business requirements (using records an
   If you use markdown in your @Description annotations it will be rendered by the SAMT VS Code plugin.
 </details>
 
-# Using The SAMT Wrapper
+# Project Setup
 
 We recommend using our official [SAMT Template](https://github.com/samtkit/template) to get started.
 It's an easy way to bootstrap a new model, where the only prerequisite is a working internet connection and a local Java 17+ installation.
+
+## SAMT Wrapper
+
 The `SAMT Wrapper` is a simple script which downloads a local copy of SAMT for every repository such that you don't have to install anything on your system.
 The local installation can then later be updated by running `./samtw wrapper`, which updates your local installation to the latest version.
+
+## samt.yaml
+
+The samt.yaml file contains the configuration of your project and defines where your SAMT source files are stored and where the code generators write their output to. A typical setup might look like this and is already included in the SAMT template:
+
+```yaml
+source: ./src
+
+generators:
+  - name: kotlin-types
+    output: ./out
+  - name: kotlin-ktor
+    output: ./out
+``` 
 
 <details>
   <summary>ℹ️ Behind a corporate proxy?</summary>
