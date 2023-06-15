@@ -72,69 +72,37 @@ This approach, even though it works, is rather cumbersome and will be improved i
 
 ```kotlin
 fun main() {
-    val (configuration ,_) = CliConfigParser.readConfig(command.file, controller) ?: return
+    // Parse example samt.yaml configuration
+    val (configuration ,_) = CliConfigParser.readConfig(Path("path/to/samt.yaml"), controller) ?: return
 
-    if (configuration.source.notExists() || !configuration.source.isDirectory()) {
-        controller.reportGlobalError("Source path '${configuration.source.toUri()}' does not point to valid directory")
-        return
-    }
-
+    // Read *.samt files from disk
     val sourceFiles = collectSamtFiles(configuration.source.toUri()).readSamtSource(controller)
 
-    if (controller.hasErrors()) {
-        return
+    // Parse *.samt files
+    val fileNodes = sourceFiles.map { source ->
+        val context = controller.getOrCreateContext(source)
+        val tokenStream = Lexer.scan(source.content.reader(), context)
+        Parser.parse(source, tokenStream, context)
     }
 
-    // attempt to parse each source file into an AST
-    val fileNodes = buildList {
-        for (source in sourceFiles) {
-            val context = controller.getOrCreateContext(source)
-            val tokenStream = Lexer.scan(source.content.reader(), context)
-
-            if (context.hasErrors()) {
-                continue
-            }
-
-            val fileNode = try {
-                Parser.parse(source, tokenStream, context)
-            } catch (e: DiagnosticException) {
-                // error message is added to the diagnostic console, so it can be ignored here
-                continue
-            }
-
-            add(fileNode)
-        }
-    }
-
-    // if any source files failed to parse, exit
-    if (controller.hasErrors()) {
-        return
-    }
-
-    // build up the semantic model from the AST
+    // Build semantic model
     val model = SemanticModel.build(fileNodes, controller)
 
-    // if the semantic model failed to build, exit
     if (controller.hasErrors()) {
+        // Nicely printing all errors isn't easy here, it's best to use a debugger to analyze the controller
+        println("Has errors!")
         return
     }
 
-    if (configuration.generators.isEmpty()) {
-        controller.reportGlobalInfo("No generators configured, did you forget to add a 'generators' section to the 'samt.yaml' configuration?")
-        return
-    }
-
-    Codegen.registerGenerator(KotlinTypesGenerator)
-    Codegen.registerGenerator(KotlinKtorProviderGenerator)
-    Codegen.registerGenerator(KotlinKtorConsumerGenerator)
-    Codegen.registerTransportParser(HttpTransportConfigurationParser)
+    // Register your generators / transport parsers here
+    // Codegen.registerGenerator(MyGenerator)
+    // Codegen.registerTransportParser(MyTransportParser)
 
     for (generatorConfig in configuration.generators) {
-        val files = Codegen.generate(model, generatorConfig, controller)
-        try {
-            OutputWriter.write(generatorConfig.output, files)
-        } catch (e: IOException) {
-            controller.reportGlobalError("Failed to write output for generator '${generatorConfig.name}': ${e.message}")
+        for (generatedFile in Codegen.generate(model, generatorConfig, controller)) {
+            println(generatedFile.filepath)
+            println("-".repeat(generatedFile.filepath.length))
+            println(generatedFile.source)
         }
     }
 }
