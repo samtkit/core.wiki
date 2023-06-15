@@ -9,7 +9,7 @@
 ### Advanced
 
 - [[Authoring Generators]]
-- [[Authoring Transport Protocols]]
+- [[Authoring Transport Configuration]]
 - [[Architecture]]
 
 ### Help
