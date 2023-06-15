@@ -95,8 +95,8 @@ fun main() {
     }
 
     // Register your generators / transport parsers here
-    // Codegen.registerGenerator(MyGenerator)
-    // Codegen.registerTransportParser(MyTransportParser)
+    Codegen.registerGenerator(MyGenerator)
+    Codegen.registerTransportParser(MyTransportParser)
 
     for (generatorConfig in configuration.generators) {
         for (generatedFile in Codegen.generate(model, generatorConfig, controller)) {
