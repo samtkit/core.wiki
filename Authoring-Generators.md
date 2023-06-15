@@ -23,12 +23,6 @@ This can be achieved by iterating over all the provided SAMT packages and access
 Once the output has been generated, it must be returned as a list of [CodegenFile](https://docs.samt.tools/public-api/tools.samt.api.plugin/-codegen-file/index.html) objects.
 
 ```kotlin
-package org.example
-
-import tools.samt.api.plugin.CodegenFile
-import tools.samt.api.plugin.Generator
-import tools.samt.api.plugin.GeneratorParams
-
 object EnumMarkdownGenerator : Generator {
     override val name: String = "enum-markdown-generator"
 
