@@ -4,7 +4,7 @@ This page describes the process required to create a custom generator.
 The required steps can be summarized to:
 
 1. Decide on plugin programming language (e.g. Kotlin or [Java](https://github.com/samtkit/example-java-plugin))
-2. Decide on transport technology (e.g. official SAMT HTTP or a [custom transport protocol](https://github.com/samtkit/core/wiki/Authoring-Transport-Protocols))
+2. Decide on transport technology (e.g. official [SAMT HTTP](https://docs.samt.tools/public-api/tools.samt.api.transports.http/-samt-http-transport/index.html) or a [custom transport protocol](https://github.com/samtkit/core/wiki/Authoring-Transport-Protocols))
 3. Create SAMT plugin with a new generator
 4. Release SAMT plugin
 
