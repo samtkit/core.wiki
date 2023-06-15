@@ -23,7 +23,7 @@ object EnumMarkdownGenerator : Generator {
 
     override fun generate(params: GeneratorParams): List<CodegenFile> {
         // extract all declared enums
-        val enums = params.packages.flatMap { pack -> pack.enums }
+        val enums = params.packages.flatMap { it.enums }
 
         // create the markdown file
         val markdown = buildString {
