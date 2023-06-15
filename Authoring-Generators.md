@@ -1,8 +1,8 @@
 # Prerequisites
 
-All you need to get started with writing your own SAMT generator is a local installation of Java or Kotlin.
-Make sure you have a reasonably recent version or you might get some errors.
-This guide will use Kotlin for the example code, but the same principles apply to Java as well.
+All you need to get started with writing your own SAMT generator is a working Java or Kotlin developer environment.
+SAMT is built and tested against Java 17, we recommend targeting a modern JVM version.
+This guide will use Kotlin for the example code, but the same principles apply to Java or any other JVM language as well.
 
 # Writing the Generator
 
@@ -22,19 +22,15 @@ object EnumMarkdownGenerator : Generator {
     override val name: String = "enum-markdown-generator"
 
     override fun generate(params: GeneratorParams): List<CodegenFile> {
-        val enums = mutableListOf<EnumType>()
-
         // extract all declared enums
-        params.packages.forEach { pack ->
-            pack.enums.forEach {
-                declaredEnums += it
-            }
-        }
+        val enums = params.packages.flatMap { pack -> pack.enums }
 
         // create the markdown file
         val markdown = buildString {
             appendLine("# Enums")
             appendLine()
+            // We simply generate a flat list of enums, completely ignoring their SAMT package
+            // Alternatively, qualifiedName would include the package, but we ignore it here for simplicity
             enums.forEach { enum ->
                 appendLine("## ${enum.name}")
                 appendLine()
@@ -45,6 +41,7 @@ object EnumMarkdownGenerator : Generator {
             }
         }
 
+        // Construct generated file, this will be placed in the configured "out" directory
         val output = CodegenFile(
             name = "enums.md",
             content = markdown
