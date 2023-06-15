@@ -3,7 +3,7 @@
 All you need to get started with writing your own SAMT generator is a working Java or Kotlin development environment.
 SAMT is built and tested against Java 17, we recommend targeting a modern JVM version.
 This guide will use Kotlin for the example code, but the same principles apply to Java or any other JVM language as well.
-An example of a generator written in Java can be found in the [samtkit/example-java-plugin](https://github.com/samtkit/example-java-plugin).
+An example of a generator written in Java can be found in [samtkit/example-java-plugin](https://github.com/samtkit/example-java-plugin).
 
 # Writing the Generator
 
