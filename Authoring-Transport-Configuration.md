@@ -82,9 +82,9 @@ dependencies {
 ```
 </details>
 
-# Writing the Generator
+# Writing the Transport Configuration & Parser
 
-New generators can be created by implementing the [Generator](https://docs.samt.tools/public-api/tools.samt.api.plugin/-generator/index.html) interface and overriding the `name` field and `generate` method.
+New transport protocols can be created by implementing the [Transport Configuration](https://docs.samt.tools/public-api/tools.samt.api.plugin/-transport-configuration/index.html) interface.
 For the purposes of this example, we will create a generator that creates a markdown file containing a list of all the declared enums in the SAMT project.
 This can be achieved by iterating over all the provided SAMT packages and accessing the list of declared enums.
 Once the output has been generated, it must be returned as a list of [CodegenFile](https://docs.samt.tools/public-api/tools.samt.api.plugin/-codegen-file/index.html) objects.
