@@ -1,3 +1,13 @@
+# Overview
+
+This page describes the process required to create a custom generator.
+The required steps can be summarized to:
+
+1. Decide on plugin programming language (e.g. Kotlin or [Java](https://github.com/samtkit/example-java-plugin))
+2. Decide on transport technology (e.g. official SAMT HTTP or [custom transport](Authoring Custom Transports))
+3. Create SAMT plugin with new generator
+4. Release SAMT plugin
+
 # Prerequisites
 
 All you need to get started with writing your own SAMT generator is a working Java or Kotlin development environment.
@@ -54,8 +64,7 @@ object EnumMarkdownGenerator : Generator {
 
 # Running the generator
 
-In its current implementation, there is no way to actually load the generator into the SAMT CLI.
-The feature simply hasn't been implemented yet.
+When developing a custom generator, you'll want to test it locally.
 
 You can however create a new project, include SAMT as a dependency and manually execute the generator that way.
 This approach, even though it works, is rather cumbersome and will be improved in the future.
@@ -63,3 +72,9 @@ This approach, even though it works, is rather cumbersome and will be improved i
 ```kotlin
 TODO: show how to run SAMT as a library and include the generators
 ```
+
+# Publishing Your Plugin
+
+> **_DISCLAIMER:_** As currently implemented, there is no way to load your own generator into the SAMT CLI.
+This feature hasn't been implemented yet, but will possible in the future.
+
