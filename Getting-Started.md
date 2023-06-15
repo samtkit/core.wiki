@@ -222,6 +222,8 @@ At the core of SAMT is the separation of business requirements (using records an
 We recommend using our official [SAMT Template](https://github.com/samtkit/template) to get started.
 It's an easy way to bootstrap a new model, where the only prerequisite is a working internet connection and a local Java 17+ installation.
 
+For a more advanced setup that invokes SAMT via Gradle check out the [SAMT Ktor demo](https://github.com/samtkit/ktor-demo).
+
 ## SAMT Wrapper
 
 The `SAMT Wrapper` is a simple script which downloads a local copy of SAMT for every repository such that you don't have to install anything on your system.
