@@ -5,7 +5,7 @@ The required steps can be summarized to:
 
 1. Decide on plugin programming language (e.g. Kotlin or [Java](https://github.com/samtkit/example-java-plugin))
 2. Decide on transport technology (e.g. official SAMT HTTP or a [custom transport protocol](https://github.com/samtkit/core/wiki/Authoring-Transport-Protocols))
-3. Create SAMT plugin with new generator
+3. Create SAMT plugin with a new generator
 4. Release SAMT plugin
 
 # Prerequisites
