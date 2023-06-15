@@ -15,6 +15,74 @@ SAMT is built and tested against Java 17, we recommend targeting a modern JVM ve
 This guide will use Kotlin for the example code, but the same principles apply to Java or any other JVM language as well.
 An example of a generator written in Java can be found at [samtkit/example-java-plugin](https://github.com/samtkit/example-java-plugin).
 
+You will need to add the following dependencies to your project:
+
+<details>
+  <summary>Maven</summary>
+
+  ```xml
+<dependencies>
+    <dependency>
+        <groupId>tools.samt</groupId>
+        <artifactId>public-api</artifactId>
+        <version>${samt.version}</version>
+    </dependency>
+    <dependency>
+        <groupId>tools.samt</groupId>
+        <artifactId>common</artifactId>
+        <version>${samt.version}</version>
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+        <groupId>tools.samt</groupId>
+        <artifactId>compiler</artifactId>
+        <version>${samt.version}</version>
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+        <groupId>tools.samt</groupId>
+        <artifactId>codegen</artifactId>
+        <version>${samt.version}</version>
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+        <groupId>tools.samt</groupId>
+        <artifactId>samt-config</artifactId>
+        <version>${samt.version}</version>
+        <scope>test</scope>
+    </dependency>
+</dependencies>
+```
+</details>
+
+<details>
+  <summary>Gradle (Kotlin)</summary>
+
+  ```kotlin
+dependencies {
+    implementation("tools.samt:public-api:$samtVersion")
+    testImplementation("tools.samt:common:$samtVersion")
+    testImplementation("tools.samt:compiler:$samtVersion")
+    testImplementation("tools.samt:codegen:$samtVersion")
+    testImplementation("tools.samt:samt-config:$samtVersion")
+}
+```
+</details>
+
+<details>
+  <summary>Gradle (Groovy)</summary>
+
+  ```groovy
+dependencies {
+    implementation 'tools.samt:public-api:$samtVersion'
+    testImplementation 'tools.samt:common:$samtVersion'
+    testImplementation 'tools.samt:compiler:$samtVersion'
+    testImplementation 'tools.samt:codegen:$samtVersion'
+    testImplementation 'tools.samt:samt-config:$samtVersion'
+}
+```
+</details>
+
 # Writing the Generator
 
 New generators can be created by implementing the [Generator](https://docs.samt.tools/public-api/tools.samt.api.plugin/-generator/index.html) interface and overriding the `name` field and `generate` method.
